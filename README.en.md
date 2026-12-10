@@ -25,7 +25,8 @@ All five pages are standalone single-file HTML documents with inline styles and 
 ## Features
 
 - **One entry, four topics** —— the home page orders topic cards as basics, quick-mate defense, gambit replies, and principles, each with a one-line claim and its core ideas.
-- **Boards for every key position** —— an inline 8×8 board places the pieces for each key moment, alongside an algebraic-notation move list with White and Black moves separated.
+- **Click a step, watch the pieces move** —— every position comes with a plain-language step table: click any row and the pieces slide to that position; "Prev / Next / Replay" walks it ply by ply, highlighting the origin and destination squares.
+- **Boards for every key position** —— an inline 8×8 board places the pieces for each key moment, with the plain-language steps and the algebraic notation side by side.
 - **Side-by-side comparison** —— defense versus mate, accepting versus declining a gambit are shown together, so the structural difference of each choice is visible.
 - **Expandable, traceable reasoning** —— key claims have an "expand reasoning" block explaining the idea and its limits; numbered sources are listed at the end, and clicking a badge jumps to and highlights the source.
 - **Topics link to each other** —— persistent top navigation plus a "Read next" block at the end of each guide; any topic leads to the others.
