@@ -183,6 +183,32 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
 .move .b{color:var(--text2)}
 .move .chk{color:var(--red)}
 
+/* 白话步骤表 */
+.steps{font-size:14px}
+.steps th{white-space:normal}
+.steps th.s-n,.steps td.s-n{width:36px;text-align:center;color:var(--text3);font-variant-numeric:tabular-nums}
+.steps td{color:var(--text2)}
+.steps td b{color:var(--text);font-weight:600}
+.steps td code{margin-left:6px;font-size:12px;padding:1px 5px;border-radius:5px;white-space:nowrap;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.steps td em{color:var(--red);font-style:normal;font-weight:700}
+.steps tr:last-child td{border-bottom:0}
+.moves-cap{font-size:12.5px;color:var(--text3);margin:20px 0 -4px}
+
+/* 记谱速查 */
+.gloss{margin:16px 0 0;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2)}
+.gloss>summary{cursor:pointer;padding:11px 14px;font-size:13.5px;color:var(--text2);list-style:none}
+.gloss>summary::-webkit-details-marker{display:none}
+.gloss>summary::before{content:"＋";margin-right:8px;color:var(--text3)}
+.gloss[open]>summary::before{content:"－"}
+.gloss .g-body{padding:0 14px 14px;font-size:13.5px;line-height:1.85;color:var(--text2)}
+.gloss .g-body p{margin:0 0 8px}
+.gloss .g-body ul{margin:6px 0 0;padding-left:18px}
+.gloss .g-body li{margin:4px 0}
+.gloss code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:1px 5px;
+  border-radius:5px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+
 /* timeline plan */
 .tl{position:relative;padding-left:4px;margin-top:6px}
 .tl-item{position:relative;padding:0 0 36px 36px}
@@ -270,6 +296,10 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   .card{padding:18px}
   .grid2,.next{grid-template-columns:1fr}
   .board{--bs:min(88vw,300px)}
+  .steps{min-width:0;font-size:13px}
+  .steps th,.steps td{padding:9px 8px}
+  .steps th.s-n,.steps td.s-n{width:26px}
+  .steps td code{margin-left:0;display:inline-block;margin-top:3px}
   .next a{min-height:44px;padding:12px 14px}
   .related a{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px}
   .evtog{min-height:44px;display:inline-flex;align-items:center;padding:8px 0 0}
@@ -381,11 +411,29 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
     <h2>一个出子良好的局面</h2>
     <p class="lead">下面是三条正常起步之后的局面：双方都挺了中心兵、出了马和象，王尚未易位但也没有暴露。对照五条原则，能看到轻子已就位、后仍在底线、王前兵完好。</p>
 
-    <div class="moves" aria-label="示例局面招法">
-      <span class="move"><span class="n">1.</span><span class="w">e4</span><span class="b">e5</span></span>
-      <span class="move"><span class="n">2.</span><span class="w">Nf3</span><span class="b">Nc6</span></span>
-      <span class="move"><span class="n">3.</span><span class="w">Bc4</span><span class="b">Nf6</span></span>
+    <div class="table-wrap">
+      <table class="steps">
+        <thead><tr><th class="s-n">步</th><th>白方</th><th>黑方</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="s-n">1</td>
+            <td>王前兵推两格，抢中心 <code>e4</code></td>
+            <td>同样把王前兵推两格，正面对顶 <code>e5</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">2</td>
+            <td>马跳到 f3：既护住 e4 兵，又盯住黑方中心 <code>Nf3</code></td>
+            <td>黑马跳到 c6：护住 e5 兵，同时出子 <code>Nc6</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">3</td>
+            <td>象走到 c4，斜线瞄住黑方最薄的 f7 <code>Bc4</code></td>
+            <td>黑马跳到 f6，出子兼护住 e5 <code>Nf6</code></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <p class="moves-cap">棋谱写法：<code>1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6</code></p>
 
     <div class="board-wrap">
       <div class="board" data-set="example" role="img" aria-label="出子良好的示例局面：双方马象出动，后在底线，王前兵完好"></div>

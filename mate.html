@@ -183,6 +183,32 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
 .move .b{color:var(--text2)}
 .move .chk{color:var(--red)}
 
+/* 白话步骤表 */
+.steps{font-size:14px}
+.steps th{white-space:normal}
+.steps th.s-n,.steps td.s-n{width:36px;text-align:center;color:var(--text3);font-variant-numeric:tabular-nums}
+.steps td{color:var(--text2)}
+.steps td b{color:var(--text);font-weight:600}
+.steps td code{margin-left:6px;font-size:12px;padding:1px 5px;border-radius:5px;white-space:nowrap;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.steps td em{color:var(--red);font-style:normal;font-weight:700}
+.steps tr:last-child td{border-bottom:0}
+.moves-cap{font-size:12.5px;color:var(--text3);margin:20px 0 -4px}
+
+/* 记谱速查 */
+.gloss{margin:16px 0 0;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2)}
+.gloss>summary{cursor:pointer;padding:11px 14px;font-size:13.5px;color:var(--text2);list-style:none}
+.gloss>summary::-webkit-details-marker{display:none}
+.gloss>summary::before{content:"＋";margin-right:8px;color:var(--text3)}
+.gloss[open]>summary::before{content:"－"}
+.gloss .g-body{padding:0 14px 14px;font-size:13.5px;line-height:1.85;color:var(--text2)}
+.gloss .g-body p{margin:0 0 8px}
+.gloss .g-body ul{margin:6px 0 0;padding-left:18px}
+.gloss .g-body li{margin:4px 0}
+.gloss code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:1px 5px;
+  border-radius:5px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+
 .ev{border-left:2px solid var(--border2);padding:2px 0 2px 16px;margin:14px 0 0;font-size:14px;
   color:var(--text3);line-height:1.8;display:none}
 .ev.on{display:block}
@@ -257,6 +283,10 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   .card,.pnl{padding:18px}
   .grid2,.next{grid-template-columns:1fr}
   .board{--bs:min(88vw,300px)}
+  .steps{min-width:0;font-size:13px}
+  .steps th,.steps td{padding:9px 8px}
+  .steps th.s-n,.steps td.s-n{width:26px}
+  .steps td code{margin-left:0;display:inline-block;margin-top:3px}
   .next a{min-height:44px;padding:12px 14px}
   .related a{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px}
   .evtog{min-height:44px;display:inline-flex;align-items:center;padding:8px 0 0}
@@ -338,13 +368,34 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   <div class="wrap">
     <div class="sec-n">02 / 路线</div>
     <h2>四步是怎么走成的</h2>
-    <p class="lead">下面是教学中最常见的一条路线。黑方前两步正常出子，第三步走出 …Nf6 却漏掉了 f7，白方第 4 步后吃 f7 将死。</p>
+    <p class="lead">下面是教学中最常见的一条路线：黑方前两步都没问题，第三步把马跳出去，却忘了自己 f7 那个格子还空着，白方第 4 步后吃掉 f7 的兵，直接赢棋。</p>
 
-    <div class="moves" aria-label="学者将杀招法">
-      <span class="move"><span class="n">1.</span><span class="w">e4</span><span class="b">e5</span></span>
-      <span class="move"><span class="n">2.</span><span class="w">Bc4</span><span class="b">Nc6</span></span>
-      <span class="move"><span class="n">3.</span><span class="w">Qh5</span><span class="b">Nf6<em>?</em></span></span>
-      <span class="move"><span class="n">4.</span><span class="w">Qxf7<span class="chk">#</span></span></span>
+    <div class="table-wrap">
+      <table class="steps">
+        <thead><tr><th class="s-n">步</th><th>白方（攻方）</th><th>黑方（守方）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="s-n">1</td>
+            <td>把王前面的兵往前推两格，抢中间的地盘 <code>e4</code></td>
+            <td>黑方也把王前兵推两格，正面对上 <code>e5</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">2</td>
+            <td>象斜着走出去，瞄准黑方最薄弱的 f7 格 <code>Bc4</code></td>
+            <td>马跳到 c6，护住自己刚推出去的 e5 兵 <code>Nc6</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">3</td>
+            <td>后走到 h5，和象一起盯住同一个目标 f7 <code>Qh5</code></td>
+            <td>马跳 f6，看着像正常出子，其实没管 f7 <code>Nf6<em>?</em></code></td>
+          </tr>
+          <tr>
+            <td class="s-n">4</td>
+            <td>后吃掉 f7 的兵，直接把黑王将死 <code>Qxf7<em>#</em></code></td>
+            <td>已经结束，来不及还手</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="board-wrap">
@@ -353,11 +404,33 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
     </div>
 
     <ul>
-      <li><b>第 2 步 Bc4</b>：白象走上 c4–f7 斜线，先把攻击架子搭好。</li>
-      <li><b>第 3 步 Qh5</b>：后同时瞄着 f7 和 e5 兵，给黑方制造选择压力。</li>
-      <li><b>…Nf6? </b>：马去 f6 看着很像出子，但没有补防 f7，f7 仍只有黑王守。</li>
-      <li><b>Qxf7#</b>：后吃 f7 兵将军；黑王左右和后退都被自己的子占住，将死。</li>
+      <li><b>第 2 步：象先站好位置。</b>白象走到 c4，等于提前把炮口对准 f7，后面的后才有着落点。</li>
+      <li><b>第 3 步：后跟上来，变成二打一。</b>后到 h5 之后，f7 同时被后和象盯着，黑方不处理就要出事。</li>
+      <li><b>黑方那步马跳 f6 是败招。</b>看着像正常出子，可 f7 依然只有黑王自己守，等于没补防。</li>
+      <li><b>最后一步：后吃掉 f7 的兵。</b>黑王想反吃？f7 正好在白象的斜线上，规则上不能吃，于是躲无可躲，直接输棋。</li>
     </ul>
+
+    <p class="moves-cap">同一盘棋，换用棋谱写出来是这样（对照上面四步看）：</p>
+    <div class="moves" aria-label="学者将杀招法">
+      <span class="move"><span class="n">1.</span><span class="w">e4</span><span class="b">e5</span></span>
+      <span class="move"><span class="n">2.</span><span class="w">Bc4</span><span class="b">Nc6</span></span>
+      <span class="move"><span class="n">3.</span><span class="w">Qh5</span><span class="b">Nf6<em>?</em></span></span>
+      <span class="move"><span class="n">4.</span><span class="w">Qxf7<span class="chk">#</span></span></span>
+    </div>
+
+    <details class="gloss">
+      <summary>这些字母和数字到底怎么读？</summary>
+      <div class="g-body">
+      <p>棋谱就是「哪颗子、走到哪一格」。拆成两截看，一秒就能对上棋盘：</p>
+      <ul>
+        <li><b>格子怎么写：</b>竖线用字母 <code>a</code>–<code>h</code>（白方视角从左到右），横排用数字 <code>1</code>–<code>8</code>（从白方这边数起）。所以 <code>e4</code> 就是 e 竖线与第 4 横排交叉的那一格，<code>f7</code> 就是黑方王前斜方那一格。</li>
+        <li><b>棋子怎么写：</b><code>K</code> 王、<code>Q</code> 后、<code>R</code> 车、<code>B</code> 象、<code>N</code> 马；<b>兵不写字母</b>，只写目标格（所以 <code>e4</code> 一定是兵走，<code>Qh5</code> 一定是后走）。</li>
+        <li><b>符号怎么读：</b><code>x</code> 吃子（<code>Qxf7</code>＝后吃掉 f7 上的子），<code>+</code> 将军，<code>#</code> 将死；易位写成 <code>O-O</code>（两个大写字母 O，不是数字零）。</li>
+        <li><b>左右两侧怎么分：</b>前面带三个点的是黑方走（写成 …Nf6），前面什么都没有的是白方走；最前面的数字是回合数，<code>1.</code> 就是第一回合。</li>
+        <li><b>问号感叹号：</b><code>?</code>、<code>??</code> 是评注，表示这步棋有问题或明显失误，不是规则的一部分。</li>
+      </ul>
+      </div>
+    </details>
 
     <div class="ev" id="ev-m0" data-for="m0">
       <b>为什么黑王不能吃后：</b>f7 上的后由 c4 白象沿 c4–d5–e6–f7 斜线保护。黑王若吃 f7，就会走入白象的攻击格，规则上不允许。这也是「后 + 象协同」比单后切入更难防御的原因。
@@ -394,7 +467,7 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   <div class="wrap">
     <div class="sec-n">04 / 防御</div>
     <h2>两种正确应对，一步拆开攻击</h2>
-    <p class="lead">面对 3.Qh5，黑方不必硬防 f7 一格，也可以先把后赶走。下面两条是主流防御；关键是别走 …Nf6 这种看起来出子、实则漏防的棋。</p>
+    <p class="lead">面对白后走到 h5（棋谱写作 3.Qh5），黑方不必死守 f7 一格，也可以反过来把后赶走。下面两条是主流防御；关键是别走「马跳 f6」这种看起来在出子、实则漏防的棋。</p>
 
     <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0">
       <div class="pnl y" style="border-radius:var(--r-lg);padding:20px 22px;border:1px solid var(--border);background:var(--teal-dim);border-color:var(--teal-border)">
@@ -421,7 +494,7 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
     </div>
 
     <div class="note red">
-      <b>避免这一步：</b>在白后已到 h5、象已瞄 f7 时走 <code>…Nf6??</code>。马去 f6 没有守住 f7，白方 <code>Qxf7#</code> 立刻成立。先守 f7 或赶走后，再考虑出马。
+      <b>避免这一步：</b>在白后已到 h5、象已瞄住 f7 的时候去走「马跳 f6」（棋谱写作 <code>…Nf6??</code>）。马跳到 f6 并没有守住 f7，白方马上就能后吃 f7 将死（<code>Qxf7#</code>）。先补住 f7 或先把后赶走，再考虑出马。
     </div>
 
     <div class="ev" id="ev-m2" data-for="m2">
@@ -437,9 +510,22 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
     <h2>愚人杀局：两步结束的反面教材</h2>
     <p class="lead">比学者将杀更快的是 Fool's Mate，白方两步就把自己王前的斜线打开，黑后两步将死。它提醒的是同一件事：王前的兵不要轻率推进。</p>
 
-    <div class="moves" aria-label="愚人杀局招法">
-      <span class="move"><span class="n">1.</span><span class="w">f3</span><span class="b">e5</span></span>
-      <span class="move"><span class="n">2.</span><span class="w">g4<em>?</em></span><span class="b">Qh4<span class="chk">#</span></span></span>
+    <div class="table-wrap">
+      <table class="steps">
+        <thead><tr><th class="s-n">步</th><th>白方（自己送死）</th><th>黑方（顺势将死）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="s-n">1</td>
+            <td>先把王斜前方的 f 兵推一格 <code>f3</code></td>
+            <td>黑方正常地把王前兵推两格 <code>e5</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">2</td>
+            <td>又把旁边的 g 兵推两格，王前彻底漏风 <code>g4<em>?</em></code></td>
+            <td>黑后走到 h4，顺着斜线直冲白王 <code>Qh4<em>#</em></code></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="board-wrap">
@@ -448,8 +534,8 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
     </div>
 
     <ul>
-      <li><b>f3 与 g4</b>：白方把 f、g 两兵向前推，露开了通往 e1 王的斜线。</li>
-      <li><b>Qh4#</b>：黑后沿斜线直抵王前，白王既不能躲，也没有子可以垫。</li>
+      <li><b>白方的两个兵，把自家王门打开了。</b>f 兵和 g 兵一推，白王斜前方那三个格子就空了，等于给黑后让出一条直通的路。</li>
+      <li><b>黑后顺着这条空斜线下来。</b>白王既躲不开，也没有子能挡在前面，两步就结束。</li>
     </ul>
 
     <div class="note">

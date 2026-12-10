@@ -183,6 +183,32 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
 .move .b{color:var(--text2)}
 .move .chk{color:var(--red)}
 
+/* 白话步骤表 */
+.steps{font-size:14px}
+.steps th{white-space:normal}
+.steps th.s-n,.steps td.s-n{width:36px;text-align:center;color:var(--text3);font-variant-numeric:tabular-nums}
+.steps td{color:var(--text2)}
+.steps td b{color:var(--text);font-weight:600}
+.steps td code{margin-left:6px;font-size:12px;padding:1px 5px;border-radius:5px;white-space:nowrap;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.steps td em{color:var(--red);font-style:normal;font-weight:700}
+.steps tr:last-child td{border-bottom:0}
+.moves-cap{font-size:12.5px;color:var(--text3);margin:20px 0 -4px}
+
+/* 记谱速查 */
+.gloss{margin:16px 0 0;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2)}
+.gloss>summary{cursor:pointer;padding:11px 14px;font-size:13.5px;color:var(--text2);list-style:none}
+.gloss>summary::-webkit-details-marker{display:none}
+.gloss>summary::before{content:"＋";margin-right:8px;color:var(--text3)}
+.gloss[open]>summary::before{content:"－"}
+.gloss .g-body{padding:0 14px 14px;font-size:13.5px;line-height:1.85;color:var(--text2)}
+.gloss .g-body p{margin:0 0 8px}
+.gloss .g-body ul{margin:6px 0 0;padding-left:18px}
+.gloss .g-body li{margin:4px 0}
+.gloss code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:1px 5px;
+  border-radius:5px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+
 .ev{border-left:2px solid var(--border2);padding:2px 0 2px 16px;margin:14px 0 0;font-size:14px;
   color:var(--text3);line-height:1.8;display:none}
 .ev.on{display:block}
@@ -264,6 +290,10 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   .card,.pnl{padding:18px}
   .grid2,.next{grid-template-columns:1fr}
   .board{--bs:min(88vw,300px)}
+  .steps{min-width:0;font-size:13px}
+  .steps th,.steps td{padding:9px 8px}
+  .steps th.s-n,.steps td.s-n{width:26px}
+  .steps td code{margin-left:0;display:inline-block;margin-top:3px}
   .next a{min-height:44px;padding:12px 14px}
   .related a{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px}
   .evtog{min-height:44px;display:inline-flex;align-items:center;padding:8px 0 0}
@@ -324,17 +354,43 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   <div class="wrap">
     <div class="sec-n">01 / 意图</div>
     <h2>白方这一步在争什么</h2>
-    <p class="lead">后翼弃兵由 <code>1.d4 d5 2.c4</code> 构成。白方把 c 兵挺到 c4，直接攻击黑方 d5 中心兵；黑方若吃 c4，中心就少一个支撑点，白方得以在中心和出子上取得主动。</p>
+    <p class="lead">后翼弃兵只有两步：白方先把后前兵推到 d4，黑方也把后前兵推到 d5；接着白方把旁边的 c 兵挺到 c4，直接去拱黑方那个中心兵。白方等于「送」一个边上的兵，换黑方中心松动。<span class="moves-cap" style="display:block;margin-top:8px">棋谱写法：<code>1.d4 d5 2.c4</code></span></p>
 
-    <div class="moves" aria-label="后翼弃兵起始招法">
-      <span class="move"><span class="n">1.</span><span class="w">d4</span><span class="b">d5</span></span>
-      <span class="move"><span class="n">2.</span><span class="w">c4</span></span>
+    <div class="table-wrap">
+      <table class="steps">
+        <thead><tr><th class="s-n">步</th><th>白方</th><th>黑方</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="s-n">1</td>
+            <td>把后面前的兵往前推两格，先占住中心 <code>d4</code></td>
+            <td>黑方同样把后前兵推两格，在中心对顶 <code>d5</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">2</td>
+            <td>再把旁边的 c 兵挺到 c4，直接去拱黑方那个中心兵 <code>c4</code></td>
+            <td>这时候黑方要选：吃、还是不吃（下面三种应对）</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="board-wrap">
       <div class="board" data-set="start" role="img" aria-label="后翼弃兵起始局面：白兵 c4 攻击黑兵 d5"></div>
       <div class="board-cap">2.c4 之后：白兵 c4（橙框）对准黑兵 d5（橙框）。白方诱使 d5 兵离开中心，随后通常能把 c4 兵吃回。</div>
     </div>
+
+    <details class="gloss">
+      <summary>下面那些 e6、dxc4 是什么意思？</summary>
+      <div class="g-body">
+        <p>棋谱读法只有一条：<b>字母是棋子，格子是目的地</b>。<code>Q</code> 后、<code>R</code> 车、<code>B</code> 象、<code>N</code> 马、<code>K</code> 王；<b>兵不写字母</b>，只写格子。格子名＝竖线 <code>a</code>–<code>h</code> ＋ 横排 <code>1</code>–<code>8</code>。</p>
+        <ul>
+          <li><code>…e6</code>：黑方把 e 兵推到 e6——用兵守住 d5。</li>
+          <li><code>…c6</code>：黑方把 c 兵推到 c6——同样守 d5，而且不挡住自己的白格象。</li>
+          <li><code>…dxc4</code>：d 兵把 c4 上的兵吃掉（<code>x</code> 就是吃子）。</li>
+        </ul>
+        <p>一句话：三种应对的差别，就是「用哪个兵去守 d5」还是「干脆把 c4 吃掉」。</p>
+      </div>
+    </details>
 
     <div class="grid2">
       <div class="card b">
@@ -348,7 +404,7 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
     </div>
 
     <div class="ev" id="ev-g0" data-for="g0">
-      <b>为什么叫「后翼」弃兵：</b>弃的是后翼（ queenside，c 线一侧）的兵，而不是王翼。它与 <code>1.e4 e5 2.f4</code> 的王翼弃兵（King's Gambit）相对。名字里的「后」指后翼，不是后（ queen ）直接弃子，入门时容易混淆。
+      <b>为什么叫「后翼」弃兵：</b>弃的是后翼（c 线那一侧，也就是「后」当初站的那半边）的兵，而不是王翼。相对的是王翼弃兵——白方先 e4、黑方 e5，白方再把 f 兵推到 f4（棋谱写 <code>1.e4 e5 2.f4</code>）。名字里的「后」说的是方位，不是白后真的把自己送掉，入门时最容易在这里绕晕。
     </div>
     <button class="evtog" data-t="g0" aria-expanded="false" aria-controls="ev-g0">展开思路</button>
   </div>
@@ -358,11 +414,11 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   <div class="wrap">
     <div class="sec-n">02 / 概览</div>
     <h2>黑方三条主流应对</h2>
-    <p class="lead">面对 c4，黑方不必勉强保住 d5。主流选择有三个：用兵守住 d5（…e6 或 …c6），或者干脆吃掉 c4（…dxc4）。三者的稳固程度、出子速度和象的位置各有取舍。</p>
+    <p class="lead">面对 c4 这一拱，黑方不必勉强保住 d5。主流选择有三个：用小兵守住 d5（走 e6 或 c6），或者干脆把 c4 的兵吃掉。三者在稳固程度、出子速度和象能否出去上各有取舍。</p>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>应对</th><th>招法</th><th>结构特点</th><th>主要代价</th></tr></thead>
+        <thead><tr><th>应对</th><th>棋谱</th><th>结构特点</th><th>主要代价</th></tr></thead>
         <tbody>
           <tr>
             <td><b>拒绝 · QGD</b></td><td><code>2...e6</code></td>
@@ -383,7 +439,7 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
       </table>
     </div>
 
-    <p>另有尖锐少见的阿尔宾反弃兵 <code>2...e5</code>，入门阶段先了解存在即可，不作重点展开。</p>
+    <p>另有尖锐少见的阿尔宾反弃兵——黑方不吃 c4，反而把自己的 e 兵冲到 e5（棋谱 <code>2...e5</code>）。入门阶段知道它存在就行，不必展开。</p>
   </div>
 </section>
 

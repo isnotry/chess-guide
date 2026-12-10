@@ -184,6 +184,19 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
 .move .b{color:var(--text2)}
 .move .chk{color:var(--red)}
 
+/* 白话步骤表 */
+.steps{font-size:14px}
+.steps th{white-space:normal}
+.steps th.s-n,.steps td.s-n{width:36px;text-align:center;color:var(--text3);font-variant-numeric:tabular-nums}
+.steps td{color:var(--text2)}
+.steps td b{color:var(--text);font-weight:600}
+.steps td code{margin-left:6px;font-size:12px;padding:1px 5px;border-radius:5px;white-space:nowrap;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.steps td em{color:var(--red);font-style:normal;font-weight:700}
+.steps tr:last-child td{border-bottom:0}
+.moves-cap{font-size:12.5px;color:var(--text3);margin:20px 0 -4px}
+
 /* evidence */
 .ev{border-left:2px solid var(--border2);padding:2px 0 2px 16px;margin:14px 0 0;font-size:14px;
   color:var(--text3);line-height:1.8;display:none}
@@ -267,6 +280,10 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   .card,.pnl{padding:18px}
   .grid2,.next{grid-template-columns:1fr}
   .board{--bs:min(88vw,300px)}
+  .steps{min-width:0;font-size:13px}
+  .steps th,.steps td{padding:9px 8px}
+  .steps th.s-n,.steps td.s-n{width:26px}
+  .steps td code{margin-left:0;display:inline-block;margin-top:3px}
   .next a{min-height:44px;padding:12px 14px}
   .related a{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px}
   .evtog{min-height:44px;display:inline-flex;align-items:center;padding:8px 0 0}
@@ -444,12 +461,36 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
       </ul>
     </div>
 
+    <p>举个最小的例子，同样三步棋，先看白话、再看棋谱：</p>
+    <div class="table-wrap">
+      <table class="steps">
+        <thead><tr><th class="s-n">步</th><th>白方</th><th>黑方</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="s-n">1</td>
+            <td>王前兵推两格，抢中心 <code>e4</code></td>
+            <td>黑王前兵也推两格，正面对顶 <code>e5</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">2</td>
+            <td>马跳 f3，护住 e4 兵 <code>Nf3</code></td>
+            <td>黑马跳 c6，护住 e5 兵 <code>Nc6</code></td>
+          </tr>
+          <tr>
+            <td class="s-n">3</td>
+            <td>象到 c4，斜线瞄住 f7 <code>Bc4</code></td>
+            <td>黑马到 f6，出子兼护兵 <code>Nf6</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="moves-cap">同一段棋，压缩成棋谱就是这一行（一个回合里先白后黑）：</p>
     <div class="moves" aria-label="一段示例招法">
       <span class="move"><span class="n">1.</span><span class="w">e4</span><span class="b">e5</span></span>
       <span class="move"><span class="n">2.</span><span class="w">Nf3</span><span class="b">Nc6</span></span>
       <span class="move"><span class="n">3.</span><span class="w">Bc4</span><span class="b">Nf6</span></span>
     </div>
-    <p>每一步先写白方招法，再写黑方招法；回合序号在前。本指南所有局面图旁边的招法都按这个格式排列。</p>
+    <p>本指南每个局面图都先给这样一份白话步骤表，再附对应的棋谱，看不懂棋谱时可以只读中文那两列。</p>
 
     <div class="ev" id="ev-b2" data-for="b2">
       <b>记谱里的额外符号：</b>同一棋子能走到同一格时，会加上出发线或列来区分（如 <code>Nbd2</code>）；升变写成 <code>e8=Q</code>；好棋、坏棋的感叹号/问号是评注符号，不是规则记谱。入门阶段能读懂基础形式就够。
