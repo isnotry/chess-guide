@@ -153,10 +153,11 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
 .note.teal{border-color:var(--teal)} .note.red{border-color:var(--red)}
 
 .board-wrap{margin:26px 0 10px}
-.board{--bs:min(88vw,352px);display:grid;grid-template-columns:repeat(8,1fr);width:var(--bs);
-  aspect-ratio:1;margin:0 auto;border-radius:8px;overflow:hidden;user-select:none;
+.board{--bs:min(88vw,352px);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  width:var(--bs);aspect-ratio:1;margin:0 auto;border-radius:8px;overflow:hidden;user-select:none;
   box-shadow:0 0 0 1px var(--board-ring),0 18px 38px -22px rgba(0,0,0,.75),0 3px 10px rgba(0,0,0,.22)}
-.sq{display:flex;align-items:center;justify-content:center;position:relative;font-size:calc(var(--bs)/9.1);line-height:1}
+.sq{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0;
+  font-size:calc(var(--bs)/8.7);line-height:1;overflow:hidden}
 .sq.light{background:var(--sq-light)}
 .sq.dark{background:var(--sq-dark)}
 .piece{font-family:"Apple Symbols","Segoe UI Symbol",ui-monospace,Menlo,monospace;
@@ -165,12 +166,12 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
   filter:drop-shadow(0 1px 1.5px rgba(8,13,20,.30))}
 .piece.b{color:var(--piece-b);-webkit-text-stroke-color:var(--piece-edge-b);
   filter:drop-shadow(0 1px 1.5px rgba(8,13,20,.25))}
-.sq .coord{position:absolute;font-size:8.5px;font-weight:700;letter-spacing:.03em;opacity:.5;
+.sq .coord{position:absolute;font-size:9px;font-weight:600;line-height:1;
   font-variant-numeric:tabular-nums}
 .sq.light .coord{color:#16212e}
 .sq.dark .coord{color:#ffffff;opacity:.66}
-.sq .coord.f{left:4px;bottom:2px}
-.sq .coord.r{right:4px;top:2px}
+.sq .coord.f{left:3px;bottom:2px}
+.sq .coord.r{right:3px;top:2px}
 .sq.mark{box-shadow:inset 0 0 0 2.5px var(--mark),inset 0 0 0 999px var(--mark-fill)}
 .board-cap{font-size:13px;color:var(--text3);text-align:center;margin-top:12px;line-height:1.7}
 
