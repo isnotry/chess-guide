@@ -63,6 +63,32 @@ open index.html
 | Queen's Gambit | Three replies | …e6 declined / …dxc4 accepted / …c6 Slav | Solid, fast development, or freeing the light-square bishop |
 | Principles | Five rules | Center, develop minor pieces, castle early, keep the queen home, sound pawn structure | Rules transfer to any position when lines are forgotten |
 
+## Interface
+
+| Where | Element | What it does |
+|---|---|---|
+| Home | Four topic cards | Ordered basics, quick mate, gambit, principles; each shows icon, one-line claim and entry |
+| Topic page top | Topic switcher | Switches between the guide home and the four topics; all four stay in place and the current one is underlined in the page accent |
+| Topic page | Sticky section nav | Jumps to sections and highlights the current one while scrolling |
+| Body | Board + plain-language step table | One move per row, plain wording beside the notation, key squares ringed in orange |
+| Body | Step-player controls | Replay / Prev / Next plus a step counter, with a line saying what that move does |
+| Body | "Expand reasoning" button | Reveals the reason and the limits behind a conclusion |
+| End of body | Two "keep reading" cards | Jump straight to the neighbouring topic |
+| Footer | GitHub repository link | Opens the source and its documentation |
+
+### Interactions
+
+| Action | Where | Result |
+|---|---|---|
+| Click or press Enter / Space | "Expand reasoning" button | Opens or closes the explanation |
+| Click any table row | Plain-language step table | The pieces walk to that step by the real move; origin dashed, destination ringed |
+| Click Replay / Prev / Next | Controls under the board | Reset to the start, step back, step forward |
+| Click an R badge | Reasoning tags in body | Jumps to the matching source and highlights it briefly |
+| Click a topic name | Topic switcher at top | Opens that topic page |
+| Click a section name | Sticky section nav | Scrolls smoothly to that section |
+| Scroll the body | Sticky section nav | Highlights the current section |
+| Tab key | Links and buttons site-wide | Shows focus; links open with Enter |
+
 ## Reading and practice posture
 
 ```text
