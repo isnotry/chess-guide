@@ -55,7 +55,9 @@
   --blue:#58a6ff; --blue-dim:rgba(88,166,255,.14); --blue-border:rgba(88,166,255,.28); --blue-border-strong:rgba(88,166,255,.40); --blue-dim-strong:rgba(88,166,255,.30);
   --nav-bg:rgba(13,17,23,.9);
   --r:12px; --r-lg:16px;
-  --sq-light:#e9dcc3; --sq-dark:#7a5c3e; --piece-w:#f5f7fa; --piece-b:#1b212b;
+  --sq-light:#ccd8e4; --sq-dark:#44586b; --piece-w:#ffffff; --piece-b:#0f1620;
+  --piece-edge-w:#25313f; --piece-edge-b:#eef4fa; --board-ring:rgba(255,255,255,.09);
+  --mark:#ef9f27; --mark-fill:rgba(239,159,39,.22);
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme]){
@@ -69,7 +71,8 @@
     --red:#b91c1c; --red-dim:rgba(185,28,28,.10); --red-border:rgba(185,28,28,.26);
     --blue:#1d4ed8; --blue-dim:rgba(29,78,216,.10); --blue-border:rgba(29,78,216,.26); --blue-border-strong:rgba(29,78,216,.42); --blue-dim-strong:rgba(29,78,216,.22);
     --nav-bg:rgba(247,245,239,.9);
-    --sq-light:#f0e6d2; --sq-dark:#a97e52;
+    --sq-light:#e9eef4; --sq-dark:#8fa5b8; --piece-edge-w:#243141; --piece-edge-b:#ffffff;
+    --board-ring:rgba(15,23,32,.10); --mark:#b45309; --mark-fill:rgba(180,83,9,.18);
   }
 }
 :root[data-theme="light"]{
@@ -83,7 +86,8 @@
   --red:#b91c1c; --red-dim:rgba(185,28,28,.10); --red-border:rgba(185,28,28,.26);
   --blue:#1d4ed8; --blue-dim:rgba(29,78,216,.10); --blue-border:rgba(29,78,216,.26); --blue-border-strong:rgba(29,78,216,.42); --blue-dim-strong:rgba(29,78,216,.22);
   --nav-bg:rgba(247,245,239,.9);
-  --sq-light:#f0e6d2; --sq-dark:#a97e52;
+  --sq-light:#e9eef4; --sq-dark:#8fa5b8; --piece-edge-w:#243141; --piece-edge-b:#ffffff;
+    --board-ring:rgba(15,23,32,.10); --mark:#b45309; --mark-fill:rgba(180,83,9,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -148,21 +152,27 @@ ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;heigh
 .note{border-left:2px solid var(--amber);padding:3px 0 3px 18px;margin:24px 0;color:var(--text2)}
 .note.teal{border-color:var(--teal)} .note.red{border-color:var(--red)}
 
-.board-wrap{margin:22px 0 8px}
-.board{--bs:min(86vw,320px);display:grid;grid-template-columns:repeat(8,1fr);width:var(--bs);
-  aspect-ratio:1;margin:0 auto;border:1px solid var(--border2);border-radius:10px;overflow:hidden;
-  user-select:none}
-.sq{display:flex;align-items:center;justify-content:center;position:relative;font-size:calc(var(--bs)/9.2);line-height:1}
+.board-wrap{margin:26px 0 10px}
+.board{--bs:min(88vw,352px);display:grid;grid-template-columns:repeat(8,1fr);width:var(--bs);
+  aspect-ratio:1;margin:0 auto;border-radius:8px;overflow:hidden;user-select:none;
+  box-shadow:0 0 0 1px var(--board-ring),0 18px 38px -22px rgba(0,0,0,.75),0 3px 10px rgba(0,0,0,.22)}
+.sq{display:flex;align-items:center;justify-content:center;position:relative;font-size:calc(var(--bs)/9.1);line-height:1}
 .sq.light{background:var(--sq-light)}
 .sq.dark{background:var(--sq-dark)}
-.piece{font-family:"Apple Symbols","Segoe UI Symbol",ui-monospace,Menlo,monospace}
-.piece.w{color:var(--piece-w);text-shadow:0 1px 1px rgba(0,0,0,.35)}
-.piece.b{color:var(--piece-b)}
-.sq .coord{position:absolute;font-size:9px;font-weight:600;opacity:.7}
-.sq .coord.f{left:3px;bottom:1px}
-.sq .coord.r{right:3px;top:1px}
-.sq.mark{outline:2px inset var(--amber)}
-.board-cap{font-size:13px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.7}
+.piece{font-family:"Apple Symbols","Segoe UI Symbol",ui-monospace,Menlo,monospace;
+  -webkit-text-stroke:1px currentColor;paint-order:stroke fill}
+.piece.w{color:var(--piece-w);-webkit-text-stroke-color:var(--piece-edge-w);
+  filter:drop-shadow(0 1px 1.5px rgba(8,13,20,.30))}
+.piece.b{color:var(--piece-b);-webkit-text-stroke-color:var(--piece-edge-b);
+  filter:drop-shadow(0 1px 1.5px rgba(8,13,20,.25))}
+.sq .coord{position:absolute;font-size:8.5px;font-weight:700;letter-spacing:.03em;opacity:.5;
+  font-variant-numeric:tabular-nums}
+.sq.light .coord{color:#16212e}
+.sq.dark .coord{color:#ffffff;opacity:.66}
+.sq .coord.f{left:4px;bottom:2px}
+.sq .coord.r{right:4px;top:2px}
+.sq.mark{box-shadow:inset 0 0 0 2.5px var(--mark),inset 0 0 0 999px var(--mark-fill)}
+.board-cap{font-size:13px;color:var(--text3);text-align:center;margin-top:12px;line-height:1.7}
 
 .moves{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0;padding:14px 16px;
   background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
@@ -511,7 +521,7 @@ var BOARDS={
   defend:{
     board:[
       "r.bqkbnr",
-      "pppppp.p",
+      "pppp.p.p",
       "..n...p.",
       "....p..Q",
       "..B.P...",
@@ -535,7 +545,7 @@ var BOARDS={
     marks:["h4","e1"]
   }
 };
-var GLYPH={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+var GLYPH={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
 var FILES=["a","b","c","d","e","f","g","h"];
 [].slice.call(document.querySelectorAll('.board')).forEach(function(el){
   var set=BOARDS[el.dataset.set]; if(!set)return;
