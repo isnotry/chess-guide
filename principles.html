@@ -97,12 +97,13 @@ body{
   font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:720px;margin:0 auto;padding:0 24px}
-.topicbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;font-size:12.5px}
-.topicbar a{display:inline-flex;align-items:center;gap:5px;color:var(--text3);text-decoration:none;transition:.15s}
+.topicbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 13px;margin-bottom:20px;font-size:12.5px}
+.topicbar a{display:inline-flex;align-items:center;gap:5px;color:var(--text3);text-decoration:none;padding:2px 0;border-bottom:1.5px solid transparent;transition:.15s}
 .topicbar .tico{width:16px;height:16px;flex:0 0 auto}
 .topicbar a:hover{color:var(--text2)}
-.topicbar a.on{color:var(--teal)}
-.topicbar .sep{color:var(--border2)}
+.topicbar a.on{color:var(--teal);border-bottom-color:currentColor;font-weight:600}
+.topicbar .tb-div{width:1px;height:12px;background:var(--border2)}
+@media (max-width:560px){.topicbar{gap:4px 11px}.topicbar .home-txt{display:none}}
 
 header{padding:76px 0 44px;border-bottom:1px solid var(--border)}
 .kicker{font-size:12px;letter-spacing:.16em;color:var(--teal);font-weight:500;margin-bottom:18px}
@@ -338,13 +339,12 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
   </button>
   <div class="wrap">
     <div class="topicbar">
-      <a href="index.html"><svg class="tico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5L12 3l9 7.5"/></svg>国际象棋指南</a>
-      <span class="sep">/</span>
+      <a class="home" href="index.html"><svg class="tico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5L12 3l9 7.5"/></svg><span class="home-txt">国际象棋指南</span></a>
+      <span class="tb-div" aria-hidden="true"></span>
       <a href="basics.html">入门基础</a>
-      <span class="sep">/</span>
       <a href="mate.html">学者将杀</a>
-      <span class="sep">/</span>
       <a href="gambit.html">后翼弃兵</a>
+      <a href="principles.html" class="on" aria-current="page">开局原则</a>
     </div>
     <div class="kicker">专题 04 / PRINCIPLES · 开局原则</div>
     <h1>记不住开局，<em>五条原则不会错</em></h1>
@@ -620,11 +620,13 @@ var MAP={p0:'r2'};
 });
 var secs=[].slice.call(document.querySelectorAll('section'));
 var links=[].slice.call(document.querySelectorAll('nav a'));
-window.addEventListener('scroll',function(){
+function spy(){
   var y=window.scrollY+130,cur=0;
   secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
   links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
-});
+}
+window.addEventListener('scroll',spy);
+spy();
 </script>
 <script>
 (function(){
