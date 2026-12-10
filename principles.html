@@ -321,6 +321,7 @@ section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
 .stepper button:disabled{opacity:.38;cursor:default}
 .stepper .stp{font-size:12.5px;color:var(--text3);min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
 .step-note{font-size:13.5px;color:var(--text2);text-align:center;margin:8px 0 0;min-height:22px;line-height:1.65}
+@media (max-width:640px){.step-note{min-height:45px}}   /* 手机上说明最多两行，先占好高度 */
 .sq.from{outline:1.5px dotted rgba(239,159,39,.55);outline-offset:-2px}
 .steps tr[data-ply]{cursor:pointer}
 .steps tr[data-ply]:hover td{background:var(--surface2)}
@@ -800,7 +801,8 @@ window.addEventListener('scroll',function(){
       } else if(m){
         markOne(m[1],"mark"); markOne(m[0],"from");
       }
-      if(capEl) capEl.hidden = ply!==seq.length;
+      if(capEl){ capEl.hidden=false;
+        capEl.style.visibility = ply===seq.length ? "visible" : "hidden"; }  // 占位不隐藏，避免整块高度跳动
       note.textContent = m ? m[2] : "起始局面，白方先走。点「下一步」或上面的表格看每一步。";
       stp.textContent = ply===0 ? "起始" : "第 "+ply+" / "+seq.length+" 步";
       bPrev.disabled = ply===0;
@@ -829,10 +831,25 @@ window.addEventListener('scroll',function(){
         cb();
       }, ms+30);
     }
+    function backTo(P){          // 往回调：一步一退地倒着走，不闪回起点
+      if(busy||P<0) return;
+      busy=true;
+      (function tick(){
+        if(ply<=P){ busy=false; sync(); return; }
+        ply--;
+        var m=seq[ply], f=idxOf(m[0]), t=idxOf(m[1]), back=caps[ply];
+        flat[f]=flat[t]; flat[t]="."; caps[ply]=undefined;
+        slide(t,f,reduce?0:300,function(){
+          if(back && back!=="."){ el.children[t].appendChild(makePiece(back)); }
+          sync(); tick();
+        });
+      })();
+    }
     function forwardTo(target){
       if(busy) return;
       if(target>seq.length) target=seq.length;
-      if(target<=ply){ rebuildTo(0); if(target===0) return; }
+      if(target===ply) return;              // 已经在这一步，不动
+      if(target<ply){ backTo(target); return; }
       busy=true;
       (function tick(){
         if(ply>=target){ busy=false; sync(); return; }
@@ -867,8 +884,7 @@ window.addEventListener('scroll',function(){
       });
     });
 
-    reset();
-    if(!el.hasAttribute("data-start")) rebuildTo(seq.length);   // 首屏默认显示终局
+    reset();   // 首屏停在起始局面，点表格或「下一步」再往前走，不会先跳一下
   }
 
   document.querySelectorAll(".board").forEach(attach);
