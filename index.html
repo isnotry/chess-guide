@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<script>
+(function(){try{var t=localStorage.getItem('chess-guide-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+</script>
+<title>国际象棋入门 · Chess Guide —— 棋盘、快杀防御与后翼弃兵</title>
+<meta name="description" content="面向初学者的国际象棋图文指南：棋盘与棋子走法、代数记谱法，识别并防御学者将杀，理解后翼弃兵的三条应对路线，以及开局通用原则。内联局面图，单文件离线阅读。">
+<meta name="keywords" content="国际象棋, 入门, 学者将杀, 四步杀, 愚人杀局, 后翼弃兵, 开局原则, 代数记谱法">
+<meta name="author" content="kingsir">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kingsir.work/chess-guide/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="国际象棋入门 · Chess Guide">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="国际象棋入门 · 棋盘、快杀防御与后翼弃兵">
+<meta property="og:description" content="从棋盘棋子到学者将杀防御、后翼弃兵应对，再到开局原则；每个局面配内联棋盘图与招法讲解。">
+<meta property="og:url" content="https://kingsir.work/chess-guide/">
+<meta property="og:image" content="https://kingsir.work/chess-guide/assets/og/og-index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chess Guide 分享图：棋盘与棋子标记，以及入门、快杀防御、后翼弃兵、开局原则四个专题">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="国际象棋入门 · 棋盘、快杀防御与后翼弃兵">
+<meta name="twitter:description" content="从棋盘棋子到学者将杀防御、后翼弃兵应对，再到开局原则；每个局面配内联棋盘图与招法讲解。">
+<meta name="twitter:image" content="https://kingsir.work/chess-guide/assets/og/og-index.png">
+<meta name="twitter:image:alt" content="Chess Guide 分享图：棋盘与棋子标记，以及四个专题">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kingsir.work/chess-guide/#website",
+      "url": "https://kingsir.work/chess-guide/",
+      "name": "国际象棋入门",
+      "description": "面向初学者的图文指南：棋盘棋子、快杀防御、后翼弃兵应对与开局原则。",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://kingsir.work/chess-guide/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kingsir.work/chess-guide/#person",
+      "name": "kingsir",
+      "url": "https://kingsir.work/about/",
+      "email": "hi@kingsir.work",
+      "sameAs": ["https://github.com/isnotry"]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://kingsir.work/chess-guide/#topics",
+      "name": "国际象棋入门的四个专题",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "入门基础", "url": "https://kingsir.work/chess-guide/basics.html" },
+        { "@type": "ListItem", "position": 2, "name": "学者将杀防御", "url": "https://kingsir.work/chess-guide/mate.html" },
+        { "@type": "ListItem", "position": 3, "name": "后翼弃兵应对", "url": "https://kingsir.work/chess-guide/gambit.html" },
+        { "@type": "ListItem", "position": 4, "name": "开局原则", "url": "https://kingsir.work/chess-guide/principles.html" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* theme tokens: dark is default; system light applies only when no manual choice */
+:root{
+  color-scheme:dark;
+  --bg:#0d1117; --surface:#161b22; --surface2:#1c2230; --surface3:#232a38;
+  --border:rgba(255,255,255,.10); --border2:rgba(255,255,255,.18);
+  --text:#e6edf3; --text2:#98a4b3; --text3:#6e7a8a;
+  --teal:#5DCAA5; --teal-dim:rgba(93,202,165,.14);
+  --teal-border:rgba(93,202,165,.28); --teal-border-strong:rgba(93,202,165,.40);
+  --amber:#EF9F27; --amber-dim:rgba(239,159,39,.14); --amber-border-strong:rgba(239,159,39,.40);
+  --red:#E24B4A; --red-dim:rgba(226,75,74,.14); --red-border:rgba(226,75,74,.25);
+  --blue:#58a6ff; --blue-dim:rgba(88,166,255,.14); --blue-border:rgba(88,166,255,.28); --blue-border-strong:rgba(88,166,255,.40); --blue-dim-strong:rgba(88,166,255,.30);
+  --nav-bg:rgba(13,17,23,.9);
+  --r:12px; --r-lg:16px;
+  --sq-light:#e9dcc3; --sq-dark:#7a5c3e; --piece-w:#f5f7fa; --piece-b:#1b212b;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#f7f5ef; --surface:#ffffff; --surface2:#eee9df; --surface3:#e2dbcd;
+    --border:rgba(23,32,42,.12); --border2:rgba(23,32,42,.22);
+    --text:#1f2933; --text2:#43505e; --text3:#5f6b7a;
+    --teal:#0f766e; --teal-dim:rgba(15,118,110,.10);
+    --teal-border:rgba(15,118,110,.28); --teal-border-strong:rgba(15,118,110,.42);
+    --amber:#b45309; --amber-dim:rgba(180,83,9,.10); --amber-border-strong:rgba(180,83,9,.42);
+    --red:#b91c1c; --red-dim:rgba(185,28,28,.10); --red-border:rgba(185,28,28,.26);
+    --blue:#1d4ed8; --blue-dim:rgba(29,78,216,.10); --blue-border:rgba(29,78,216,.26); --blue-border-strong:rgba(29,78,216,.42); --blue-dim-strong:rgba(29,78,216,.22);
+    --nav-bg:rgba(247,245,239,.9);
+    --sq-light:#f0e6d2; --sq-dark:#a97e52;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f5ef; --surface:#ffffff; --surface2:#eee9df; --surface3:#e2dbcd;
+  --border:rgba(23,32,42,.12); --border2:rgba(23,32,42,.22);
+  --text:#1f2933; --text2:#43505e; --text3:#5f6b7a;
+  --teal:#0f766e; --teal-dim:rgba(15,118,110,.10);
+  --teal-border:rgba(15,118,110,.28); --teal-border-strong:rgba(15,118,110,.42);
+  --amber:#b45309; --amber-dim:rgba(180,83,9,.10); --amber-border-strong:rgba(180,83,9,.42);
+  --red:#b91c1c; --red-dim:rgba(185,28,28,.10); --red-border:rgba(185,28,28,.26);
+  --blue:#1d4ed8; --blue-dim:rgba(29,78,216,.10); --blue-border:rgba(29,78,216,.26); --blue-border-strong:rgba(29,78,216,.42); --blue-dim-strong:rgba(29,78,216,.22);
+  --nav-bg:rgba(247,245,239,.9);
+  --sq-light:#f0e6d2; --sq-dark:#a97e52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",sans-serif;
+  font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+header{padding:76px 0 44px;border-bottom:1px solid var(--border)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--teal);font-weight:500;margin-bottom:18px}
+h1{font-size:42px;line-height:1.28;font-weight:600;letter-spacing:-.015em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--teal)}
+.sub{font-size:17px;color:var(--text2)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.pill{font-size:13px;border-radius:999px;padding:5px 13px;background:var(--surface2);
+  border:1px solid var(--border);color:var(--text2)}
+
+nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 24px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{color:var(--text2);text-decoration:none;font-size:13px;white-space:nowrap;
+  padding:15px 11px;border-bottom:2px solid transparent;transition:.15s}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--teal);border-bottom-color:var(--teal)}
+
+section{padding:58px 0;border-bottom:1px solid var(--border)}
+.sec-n{font-size:12px;color:var(--text3);font-weight:500;letter-spacing:.12em;margin-bottom:12px}
+h2{font-size:26px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em;line-height:1.4}
+.lead{color:var(--text2);font-size:16.5px;margin-bottom:30px}
+h3{font-size:18px;font-weight:600;margin:40px 0 14px;padding-top:4px}
+h4{font-size:16px;font-weight:600;margin:26px 0 10px}
+p{margin-bottom:16px;color:var(--text2)}
+p b,li b,strong{color:var(--text);font-weight:600}
+ul,ol{margin:0 0 18px;padding-left:0;list-style:none}
+li{position:relative;padding-left:18px;margin-bottom:11px;color:var(--text2)}
+li:before{content:"";position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--text3)}
+ol{counter-reset:li}
+ol li{padding-left:28px;counter-increment:li}
+ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;height:auto;
+  background:none;color:var(--teal);font-size:13px;font-weight:600}
+
+/* topic cards */
+.topics{display:flex;flex-direction:column;gap:14px}
+.topic{position:relative;display:block;text-decoration:none;color:inherit;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-lg);padding:24px 26px 22px;overflow:hidden;transition:.2s}
+.topic:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tc)}
+.topic:hover{border-color:var(--tcb);transform:translateY(-2px)}
+.topic-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.topic-head{display:flex;align-items:center;gap:9px}
+.topic-ico{width:26px;height:26px;flex:0 0 auto;color:var(--tc)}
+.topic-no{font-size:12px;letter-spacing:.16em;color:var(--tc);font-weight:600}
+.topic-en{font-size:11px;letter-spacing:.14em;color:var(--text3);text-transform:uppercase}
+.topic h3{font-size:21px;margin:0 0 8px;line-height:1.45;color:var(--text)}
+.topic p{font-size:14.5px;line-height:1.8;margin:0;color:var(--text2)}
+.topic-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  margin-top:16px;font-size:12.5px;color:var(--text3)}
+.topic-meta .go{color:var(--tc);font-weight:500;white-space:nowrap}
+.t-b{--tc:var(--blue);--tcb:var(--blue-border-strong)}
+.t-r{--tc:var(--red);--tcb:var(--red-border)}
+.t-a{--tc:var(--amber);--tcb:var(--amber-border-strong)}
+.t-t{--tc:var(--teal);--tcb:var(--teal-border-strong)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 24px;margin-bottom:20px}
+.card.t{border-color:var(--teal-border)}
+.card.b{border-color:var(--blue-border)}
+.card.r{border-color:var(--red-border)}
+.card-h{font-size:16.5px;font-weight:600;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.tagline{font-size:12px;border-radius:5px;padding:1px 8px;font-weight:500;margin-right:8px}
+.tag-blue{background:var(--blue-dim);color:var(--blue)}
+.tag-teal{background:var(--teal-dim);color:var(--teal)}
+.tag-amber{background:var(--amber-dim);color:var(--amber)}
+.tag-red{background:var(--red-dim);color:var(--red)}
+
+.note{border-left:2px solid var(--amber);padding:3px 0 3px 18px;margin:24px 0;color:var(--text2)}
+.note.teal{border-color:var(--teal)} .note.red{border-color:var(--red)}
+
+/* chess board */
+.board-wrap{margin:22px 0 8px}
+.board{--bs:min(86vw,320px);display:grid;grid-template-columns:repeat(8,1fr);width:var(--bs);
+  aspect-ratio:1;margin:0 auto;border:1px solid var(--border2);border-radius:10px;overflow:hidden;
+  user-select:none}
+.sq{display:flex;align-items:center;justify-content:center;position:relative;font-size:calc(var(--bs)/9.2);line-height:1}
+.sq.light{background:var(--sq-light)}
+.sq.dark{background:var(--sq-dark)}
+.piece{font-family:"Apple Symbols","Segoe UI Symbol",ui-monospace,Menlo,monospace}
+.piece.w{color:var(--piece-w);text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.piece.b{color:var(--piece-b)}
+.sq .coord{position:absolute;font-size:9px;font-weight:600;opacity:.7}
+.sq .coord.f{left:3px;bottom:1px}
+.sq .coord.r{right:3px;top:1px}
+.sq.mark{outline:2px inset var(--amber)}
+.board-cap{font-size:13px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.7}
+
+/* moves notation */
+.moves{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0;padding:14px 16px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+.move{display:inline-flex;align-items:center;gap:7px}
+.move .n{color:var(--text3);min-width:20px}
+.move .w{color:var(--text);font-weight:600}
+.move .b{color:var(--text2)}
+.move .chk{color:var(--red)}
+
+.pnl{border-radius:var(--r-lg);padding:20px 22px;border:1px solid var(--border)}
+.pnl.y{background:var(--teal-dim);border-color:var(--teal-border)}
+.pnl.n{background:var(--red-dim);border-color:var(--red-border)}
+.pnl h4{margin:0 0 12px;font-size:15px}
+.pnl.y h4{color:var(--teal)} .pnl.n h4{color:var(--red)}
+.pnl li{margin-bottom:9px;font-size:14.5px;line-height:1.7}
+.pnl.y li:before{background:var(--teal)} .pnl.n li:before{background:var(--red)}
+.pnl li:last-child{margin-bottom:0}
+
+footer{padding:46px 0 70px;color:var(--text3);font-size:13px;line-height:1.85}
+footer b{color:var(--text2)}
+footer .repo{display:inline-block;margin-top:10px;color:var(--text3);text-decoration:underline;
+  text-decoration-color:var(--border2);text-underline-offset:3px;transition:.15s}
+footer .repo:hover{color:var(--teal)}
+@media(hover:none){footer .repo{text-decoration-color:var(--border2)}}
+@media(max-width:640px){
+  h1{font-size:30px} h2{font-size:22px} h3{font-size:17px}
+  body{font-size:15.5px} section{padding:44px 0} header{padding:54px 0 34px}
+  .grid2{grid-template-columns:1fr}
+  .topic{padding:20px 22px}
+  .topic h3{font-size:19px}
+}
+/* theme toggle */
+header{position:relative}
+.theme-toggle{position:absolute;top:18px;right:max(18px,calc((100vw - 720px)/2 + 24px));z-index:80;
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--border2);background:var(--surface2);color:var(--text2);cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{color:var(--text);background:var(--surface3)}
+.theme-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .sun{display:none}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]) .theme-toggle .sun{display:block}
+  :root:not([data-theme]) .theme-toggle .moon{display:none}
+}
+:root[data-theme="light"] .theme-toggle .sun{display:block}
+:root[data-theme="light"] .theme-toggle .moon{display:none}
+
+img,svg{max-width:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
+::selection{background:var(--teal-dim);color:var(--text)}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;line-height:1.6}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--text);background:var(--surface2);font-weight:600;white-space:nowrap}
+td{color:var(--text2)}
+td code,td .mono{font-family:ui-monospace,Menlo,monospace}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  header{padding:78px 0 36px}
+  body{font-size:16px;line-height:1.8}
+  p,li{line-height:1.8}
+  section{padding:38px 0}
+  h1{font-size:clamp(26px,7.2vw,30px);line-height:1.3}
+  h2{font-size:21px}
+  h3{font-size:17px}
+  .lead{font-size:16px;margin-bottom:24px}
+  nav .wrap{padding:0 14px;gap:0;scroll-snap-type:x proximity}
+  nav a{min-height:46px;display:flex;align-items:center;padding:0 12px;font-size:13px;scroll-snap-align:start}
+  .topic{padding:18px 18px 16px}
+  .topic h3{font-size:18.5px}
+  .topic-meta{flex-wrap:wrap;gap:6px}
+  .card,.pnl{padding:18px}
+  .grid2{grid-template-columns:1fr}
+  .board{--bs:min(88vw,300px)}
+  table{min-width:480px}
+}
+@media (max-width:400px){
+  .wrap{padding:0 16px}
+  h1{font-size:27px}
+  .pills{gap:6px}
+  .pill{font-size:12px;padding:4px 10px}
+  .theme-toggle{width:44px;height:44px;top:12px;right:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换亮色/暗色主题" title="切换亮色/暗色主题">
+    <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 12.5 4a7 7 0 0 0 7.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+  </button>
+
+  <div class="wrap">
+    <div class="kicker">CHESS GUIDE · 国际象棋入门</div>
+    <h1>刚学会走子，<em>先别背开局</em></h1>
+    <p class="sub">这份图文指南从棋盘和棋子讲起，重点拆两个初学者最常碰到的局面：四步就能结束的「学者将杀」怎么防，以及「后翼弃兵」三条应对路线各自在想什么。每个关键局面都配内联棋盘图，单文件离线可读。</p>
+    <div class="pills">
+      <div class="pill">8×8 棋盘坐标</div>
+      <div class="pill">六种棋子走法</div>
+      <div class="pill">学者将杀 4 步</div>
+      <div class="pill">后翼弃兵 3 种应对</div>
+      <div class="pill">开局五原则</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#topics">四个专题</a>
+    <a href="#order">学习顺序</a>
+    <a href="#method">讲解方式</a>
+    <a href="#start">从哪开始</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="topics">
+  <div class="wrap">
+    <div class="sec-n">01 / 专题</div>
+    <h2>按你现在最需要的进入</h2>
+    <p class="lead">四个专题由浅入深：先补齐棋盘与记谱，再学会躲开快杀，然后看懂一个经典开局的应对，最后回到通用的开局原则。可以从任意一个进入，页面之间互相跳转。</p>
+
+    <div class="topics">
+      <a class="topic t-b" href="basics.html">
+        <div class="topic-top">
+          <div class="topic-head">
+            <svg class="topic-ico" viewBox="0 0 24 24" width="26" height="26" fill="none"
+                 stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+            </svg>
+            <span class="topic-no">01 / BASICS</span>
+          </div>
+          <span class="topic-en">入门基础</span>
+        </div>
+        <h3>棋盘、棋子和记谱，先把共同语言学会</h3>
+        <p>8×8 坐标怎么读、六种棋子各自怎么走、子力价值怎么估、代数记谱法怎么记一步棋，以及将死、和棋与王车易位的基本概念。</p>
+        <div class="topic-meta">
+          <span>6 个章节 · 初始局面棋盘</span>
+          <span class="go">进入专题 →</span>
+        </div>
+      </a>
+
+      <a class="topic t-r" href="mate.html">
+        <div class="topic-top">
+          <div class="topic-head">
+            <svg class="topic-ico" viewBox="0 0 24 24" width="26" height="26" fill="none"
+                 stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+              <path d="M12 3l2.2 4.6L19 9.3l-3.5 3.4.8 4.8L12 15.2 7.7 17.5l.8-4.8L5 9.3l4.8-1.7z"/>
+            </svg>
+            <span class="topic-no">02 / QUICK MATE</span>
+          </div>
+          <span class="topic-en">学者将杀</span>
+        </div>
+        <h3>四步杀局怎么形成，又该在哪一步挡住</h3>
+        <p>拆解「学者将杀」（Scholar's Mate）的招法路线与终局棋盘，识别后 + 象瞄着 f7 的信号，用 …g6 或 …Qe7 化解；另附两步的「愚人杀局」作为对照。</p>
+        <div class="topic-meta">
+          <span>5 个章节 · 3 张局面图</span>
+          <span class="go">进入专题 →</span>
+        </div>
+      </a>
+
+      <a class="topic t-a" href="gambit.html">
+        <div class="topic-top">
+          <div class="topic-head">
+            <svg class="topic-ico" viewBox="0 0 24 24" width="26" height="26" fill="none"
+                 stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+              <path d="M4 17h16M6 17l2-8h8l2 8"/>
+              <path d="M10 9V6h4v3"/>
+            </svg>
+            <span class="topic-no">03 / QUEEN'S GAMBIT</span>
+          </div>
+          <span class="topic-en">后翼弃兵</span>
+        </div>
+        <h3>白方弃一个兵争中心，黑方三条路怎么选</h3>
+        <p>1.d4 d5 2.c4 在做什么：诱离中心兵、再把兵吃回。拒绝（…e6）、接受（…dxc4）、斯拉夫（…c6）三种应对的结构、代价与各自计划，配局面图对照。</p>
+        <div class="topic-meta">
+          <span>6 个章节 · 4 张局面图</span>
+          <span class="go">进入专题 →</span>
+        </div>
+      </a>
+
+      <a class="topic t-t" href="principles.html">
+        <div class="topic-top">
+          <div class="topic-head">
+            <svg class="topic-ico" viewBox="0 0 24 24" width="26" height="26" fill="none"
+                 stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+              <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span class="topic-no">04 / PRINCIPLES</span>
+          </div>
+          <span class="topic-en">开局原则</span>
+        </div>
+        <h3>记不住开局没关系，五条原则不会错</h3>
+        <p>控制中心、先出马象再出后、及时王车易位、别过早重复走动后和兵、出子互不挡路。用一个出子良好的局面对照，附入门阶段的练习顺序。</p>
+        <div class="topic-meta">
+          <span>5 个章节 · 1 张局面图</span>
+          <span class="go">进入专题 →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="note teal">
+      <b>怎么读：</b>每张棋盘下方都有招法记谱；正文里「展开思路」可以就地打开这步棋背后的原因。页面不写本地存储、不请求外部资源，离线打开也能读。
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sec-n">02 / 顺序</div>
+    <h2>这四个专题为什么这么排</h2>
+    <p class="lead">快杀和弃兵看起来是两件具体招法，但能不能看懂，取决于基础够不够。顺序反了，就会变成背套路而不理解局面。</p>
+
+    <div class="grid2">
+      <div class="card b">
+        <div class="card-h"><span class="tagline tag-blue">先补基础</span>不会走子，看招法只是背符号</div>
+        <p style="margin-bottom:0">先认识坐标、棋子走法和记谱，后面每个局面图才能自己摆出来，而不是只看结论。</p>
+      </div>
+      <div class="card r">
+        <div class="card-h"><span class="tagline tag-red">再防快杀</span>初学者输棋，多半先输在开局几步</div>
+        <p style="margin-bottom:0">学者将杀、愚人杀局都是对手利用你王前的漏洞得手。先学会识别和挡住，比追求自己快杀别人更实际。</p>
+      </div>
+      <div class="card" style="border-color:var(--amber-border-strong)">
+        <div class="card-h"><span class="tagline tag-amber">然后看弃兵</span>理解「弃子换结构」的思路</div>
+        <p style="margin-bottom:0">后翼弃兵不是赌一个兵，而是用兵换中心空间与出子领先。看懂三种应对，就理解了开局的取舍。</p>
+      </div>
+      <div class="card t">
+        <div class="card-h"><span class="tagline tag-teal">最后归原则</span>套路会忘，原则能迁移到任意局面</div>
+        <p style="margin-bottom:0">把具体招法收回到五条通用原则上：遇到没背过的开局，按原则出子，通常不会走出大错。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="sec-n">03 / 方法</div>
+    <h2>每页怎么讲</h2>
+    <p class="lead">和生活指南同一套呈现方式：把一个局面拆成「走了什么、棋盘什么样、双方在想什么、边界在哪」。</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h">局面图配招法</div>
+        <p style="margin-bottom:0">关键节点用内联棋盘摆出棋子位置，旁边列出招法记谱，白方、黑方招法分开标注。</p>
+      </div>
+      <div class="card">
+        <div class="card-h">讲思路不只讲套路</div>
+        <p style="margin-bottom:0">每步棋说明它争夺什么、牺牲什么、留下什么弱点；「展开思路」里补充为什么这样应对。</p>
+      </div>
+      <div class="card">
+        <div class="card-h">对照着看</div>
+        <p style="margin-bottom:0">防御与被杀、接受与拒绝弃兵，都并排放在一起，看清选择不同带来的结构差别。</p>
+      </div>
+      <div class="card">
+        <div class="card-h">写明边界</div>
+        <p style="margin-bottom:0">入门指南给的是常见原则与主流应对，不覆盖全部变例；遇到复杂局面仍需结合实战与棋谱继续研究。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-n">04 / 起点</div>
+    <h2>本周只做三件事</h2>
+    <p class="lead">如果暂时不读完整篇，先做这三个动作，它们对应入门、防快杀和开局原则的锚点。</p>
+
+    <div class="card t">
+      <div class="card-h">三个最小动作</div>
+      <ol>
+        <li><b>在棋盘上读出每个格子的坐标</b>：横线 a–h、竖线 1–8，能从任意一格说出它的名称。</li>
+        <li><b>记住 f7（和 f2）是开局最薄弱的格</b>：它一开始只由王保护；后或象瞄向它时，先想怎么守。</li>
+        <li><b>开局前三步只做一件事</b>：把一个马、一个象活出来，再考虑后和兵的推进。</li>
+      </ol>
+    </div>
+
+    <p>这三件事不需要背任何开局名称：先把坐标、薄弱格和出子顺序稳住，再去看具体招法会容易很多。</p>
+
+    <div class="note">
+      <b>关于水平：</b>本指南面向刚学会走子、还没有固定开局的初学者。文中变例取主流与教学常用路线，不构成对所有局面的结论性判断。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>内容依据国际象棋规则（FIDE）与公开开局教学资料整理，截至 2026 年 12 月。招法记谱采用代数记谱法，局面图由页面内联渲染。</p>
+    <p style="margin-top:12px">本站用于入门科普与自学参考，<b>不替代教练讲解与实战复盘</b>。复杂局面、竞赛规则争议请以官方规则与教练判断为准。</p>
+    <p style="margin-top:12px">专题入口：
+      <a href="basics.html" style="color:var(--text2)">入门基础</a> ·
+      <a href="mate.html" style="color:var(--text2)">学者将杀</a> ·
+      <a href="gambit.html" style="color:var(--text2)">后翼弃兵</a> ·
+      <a href="principles.html" style="color:var(--text2)">开局原则</a>
+    </p>
+    <a class="repo" href="https://github.com/isnotry/chess-guide" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 · Open source on GitHub</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='chess-guide-theme';
+  var mq=window.matchMedia('(prefers-color-scheme: light)');
+  function systemMode(){return mq.matches?'light':'dark';}
+  function currentMode(){return root.getAttribute('data-theme')||systemMode();}
+  function syncButton(){
+    var btn=document.getElementById('themeToggle');
+    if(!btn)return;
+    var next=currentMode()==='dark'?'亮色':'暗色';
+    btn.setAttribute('aria-label','切换到'+next+'模式');
+    btn.title='切换到'+next+'模式';
+  }
+  function setMode(mode,save){
+    root.setAttribute('data-theme',mode);
+    if(save){try{localStorage.setItem(KEY,mode);}catch(e){}}
+    syncButton();
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    syncButton();
+    var btn=document.getElementById('themeToggle');
+    if(btn){btn.addEventListener('click',function(){setMode(currentMode()==='dark'?'light':'dark',true);});}
+    var onChange=function(){if(!root.getAttribute('data-theme'))syncButton();};
+    if(mq.addEventListener){mq.addEventListener('change',onChange);}else if(mq.addListener){mq.addListener(onChange);}
+  });
+})();
+</script>
+<script>
+var secs=[].slice.call(document.querySelectorAll('section'));
+var links=[].slice.call(document.querySelectorAll('nav a'));
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+130,cur=0;
+  secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+});
+</script>
+</body>
+</html>

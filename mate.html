@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<script>
+(function(){try{var t=localStorage.getItem('chess-guide-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+</script>
+<title>学者将杀 · 识别与防御 —— 国际象棋指南</title>
+<meta name="description" content="拆解学者将杀（Scholar's Mate）四步杀局的招法路线与终局棋盘，识别后与象同瞄 f7 的信号，用 …g6 或 …Qe7 防御；附两步愚人杀局对照与王前兵教训。">
+<meta name="keywords" content="学者将杀, Scholar's Mate, 四步杀, 愚人杀局, Fool's Mate, f7 防御, 国际象棋开局陷阱">
+<meta name="author" content="kingsir">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kingsir.work/chess-guide/mate.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="国际象棋入门 · Chess Guide">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="学者将杀 · 识别与防御">
+<meta property="og:description" content="四步杀局怎么形成，后 + 象瞄 f7 的信号如何识别，…g6 与 …Qe7 两种防御，以及愚人杀局对照。">
+<meta property="og:url" content="https://kingsir.work/chess-guide/mate.html">
+<meta property="og:image" content="https://kingsir.work/chess-guide/assets/og/og-mate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="学者将杀 · 识别与防御">
+<meta name="twitter:description" content="四步杀局路线、识别信号、两种防御与愚人杀局对照。">
+<meta name="twitter:image" content="https://kingsir.work/chess-guide/assets/og/og-mate.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kingsir.work/chess-guide/mate.html" },
+  "headline": "学者将杀 · 识别与防御",
+  "inLanguage": "zh-CN",
+  "author": { "@type": "Person", "name": "kingsir", "url": "https://kingsir.work/about/" },
+  "publisher": { "@type": "Person", "name": "kingsir" },
+  "dateModified": "2026-12-10"
+}
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d1117; --surface:#161b22; --surface2:#1c2230; --surface3:#232a38;
+  --border:rgba(255,255,255,.10); --border2:rgba(255,255,255,.18);
+  --text:#e6edf3; --text2:#98a4b3; --text3:#6e7a8a;
+  --teal:#5DCAA5; --teal-dim:rgba(93,202,165,.14);
+  --teal-border:rgba(93,202,165,.28); --teal-border-strong:rgba(93,202,165,.40);
+  --amber:#EF9F27; --amber-dim:rgba(239,159,39,.14); --amber-border-strong:rgba(239,159,39,.40);
+  --red:#E24B4A; --red-dim:rgba(226,75,74,.14); --red-border:rgba(226,75,74,.25);
+  --blue:#58a6ff; --blue-dim:rgba(88,166,255,.14); --blue-border:rgba(88,166,255,.28); --blue-border-strong:rgba(88,166,255,.40); --blue-dim-strong:rgba(88,166,255,.30);
+  --nav-bg:rgba(13,17,23,.9);
+  --r:12px; --r-lg:16px;
+  --sq-light:#e9dcc3; --sq-dark:#7a5c3e; --piece-w:#f5f7fa; --piece-b:#1b212b;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#f7f5ef; --surface:#ffffff; --surface2:#eee9df; --surface3:#e2dbcd;
+    --border:rgba(23,32,42,.12); --border2:rgba(23,32,42,.22);
+    --text:#1f2933; --text2:#43505e; --text3:#5f6b7a;
+    --teal:#0f766e; --teal-dim:rgba(15,118,110,.10);
+    --teal-border:rgba(15,118,110,.28); --teal-border-strong:rgba(15,118,110,.42);
+    --amber:#b45309; --amber-dim:rgba(180,83,9,.10); --amber-border-strong:rgba(180,83,9,.42);
+    --red:#b91c1c; --red-dim:rgba(185,28,28,.10); --red-border:rgba(185,28,28,.26);
+    --blue:#1d4ed8; --blue-dim:rgba(29,78,216,.10); --blue-border:rgba(29,78,216,.26); --blue-border-strong:rgba(29,78,216,.42); --blue-dim-strong:rgba(29,78,216,.22);
+    --nav-bg:rgba(247,245,239,.9);
+    --sq-light:#f0e6d2; --sq-dark:#a97e52;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f5ef; --surface:#ffffff; --surface2:#eee9df; --surface3:#e2dbcd;
+  --border:rgba(23,32,42,.12); --border2:rgba(23,32,42,.22);
+  --text:#1f2933; --text2:#43505e; --text3:#5f6b7a;
+  --teal:#0f766e; --teal-dim:rgba(15,118,110,.10);
+  --teal-border:rgba(15,118,110,.28); --teal-border-strong:rgba(15,118,110,.42);
+  --amber:#b45309; --amber-dim:rgba(180,83,9,.10); --amber-border-strong:rgba(180,83,9,.42);
+  --red:#b91c1c; --red-dim:rgba(185,28,28,.10); --red-border:rgba(185,28,28,.26);
+  --blue:#1d4ed8; --blue-dim:rgba(29,78,216,.10); --blue-border:rgba(29,78,216,.26); --blue-border-strong:rgba(29,78,216,.42); --blue-dim-strong:rgba(29,78,216,.22);
+  --nav-bg:rgba(247,245,239,.9);
+  --sq-light:#f0e6d2; --sq-dark:#a97e52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",sans-serif;
+  font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.topicbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;font-size:12.5px}
+.topicbar a{display:inline-flex;align-items:center;gap:5px;color:var(--text3);text-decoration:none;transition:.15s}
+.topicbar .tico{width:16px;height:16px;flex:0 0 auto}
+.topicbar a:hover{color:var(--text2)}
+.topicbar a.on{color:var(--red)}
+.topicbar .sep{color:var(--border2)}
+
+header{padding:76px 0 44px;border-bottom:1px solid var(--border)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--red);font-weight:500;margin-bottom:18px}
+h1{font-size:40px;line-height:1.28;font-weight:600;letter-spacing:-.015em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--red)}
+.sub{font-size:17px;color:var(--text2)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.pill{font-size:13px;border-radius:999px;padding:5px 13px;background:var(--surface2);
+  border:1px solid var(--border);color:var(--text2)}
+
+nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 24px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{color:var(--text2);text-decoration:none;font-size:13px;white-space:nowrap;
+  padding:15px 11px;border-bottom:2px solid transparent;transition:.15s}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--red);border-bottom-color:var(--red)}
+
+section{padding:58px 0;border-bottom:1px solid var(--border)}
+.sec-n{font-size:12px;color:var(--text3);font-weight:500;letter-spacing:.12em;margin-bottom:12px}
+h2{font-size:26px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em;line-height:1.4}
+.lead{color:var(--text2);font-size:16.5px;margin-bottom:30px}
+h3{font-size:18px;font-weight:600;margin:40px 0 14px;padding-top:4px}
+h4{font-size:16px;font-weight:600;margin:26px 0 10px}
+p{margin-bottom:16px;color:var(--text2)}
+p b,li b,strong{color:var(--text);font-weight:600}
+ul,ol{margin:0 0 18px;padding-left:0;list-style:none}
+li{position:relative;padding-left:18px;margin-bottom:11px;color:var(--text2)}
+li:before{content:"";position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--text3)}
+ol{counter-reset:li}
+ol li{padding-left:28px;counter-increment:li}
+ol li:before{content:counter(li);position:absolute;left:0;top:0;width:auto;height:auto;
+  background:none;color:var(--red);font-size:13px;font-weight:600}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 24px;margin-bottom:20px}
+.card.t{border-color:var(--teal-border)}
+.card.b{border-color:var(--blue-border)}
+.card.r{border-color:var(--red-border)}
+.card-h{font-size:16.5px;font-weight:600;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.tagline{font-size:12px;border-radius:5px;padding:1px 8px;font-weight:500;margin-right:8px}
+.tag-blue{background:var(--blue-dim);color:var(--blue)}
+.tag-teal{background:var(--teal-dim);color:var(--teal)}
+.tag-amber{background:var(--amber-dim);color:var(--amber)}
+.tag-red{background:var(--red-dim);color:var(--red)}
+
+.note{border-left:2px solid var(--amber);padding:3px 0 3px 18px;margin:24px 0;color:var(--text2)}
+.note.teal{border-color:var(--teal)} .note.red{border-color:var(--red)}
+
+.board-wrap{margin:22px 0 8px}
+.board{--bs:min(86vw,320px);display:grid;grid-template-columns:repeat(8,1fr);width:var(--bs);
+  aspect-ratio:1;margin:0 auto;border:1px solid var(--border2);border-radius:10px;overflow:hidden;
+  user-select:none}
+.sq{display:flex;align-items:center;justify-content:center;position:relative;font-size:calc(var(--bs)/9.2);line-height:1}
+.sq.light{background:var(--sq-light)}
+.sq.dark{background:var(--sq-dark)}
+.piece{font-family:"Apple Symbols","Segoe UI Symbol",ui-monospace,Menlo,monospace}
+.piece.w{color:var(--piece-w);text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.piece.b{color:var(--piece-b)}
+.sq .coord{position:absolute;font-size:9px;font-weight:600;opacity:.7}
+.sq .coord.f{left:3px;bottom:1px}
+.sq .coord.r{right:3px;top:1px}
+.sq.mark{outline:2px inset var(--amber)}
+.board-cap{font-size:13px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.7}
+
+.moves{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0;padding:14px 16px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+.move{display:inline-flex;align-items:center;gap:7px}
+.move .n{color:var(--text3);min-width:20px}
+.move .w{color:var(--text);font-weight:600}
+.move .b{color:var(--text2)}
+.move .chk{color:var(--red)}
+
+.ev{border-left:2px solid var(--border2);padding:2px 0 2px 16px;margin:14px 0 0;font-size:14px;
+  color:var(--text3);line-height:1.8;display:none}
+.ev.on{display:block}
+.ev b{color:var(--text2);font-weight:600}
+.evtog{font-size:13px;color:var(--text3);cursor:pointer;background:none;border:none;
+  padding:6px 0 0;text-decoration:underline;text-underline-offset:3px}
+.evtog:hover{color:var(--red)}
+.evref{display:inline-block;font-size:11.5px;color:var(--blue);background:var(--blue-dim);
+  border-radius:5px;padding:1px 8px;margin:8px 5px 0 0;font-family:ui-monospace,monospace;cursor:pointer}
+.evref:hover{background:var(--blue-dim-strong)}
+
+.reflist{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.ref{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;
+  font-size:13.5px;color:var(--text2);line-height:1.7;display:flex;gap:13px;transition:.4s}
+.ref .id{flex:0 0 auto;font-size:11px;color:var(--blue);background:var(--blue-dim);
+  border-radius:5px;padding:1px 8px;font-family:ui-monospace,monospace;height:fit-content;white-space:nowrap}
+.ref b{color:var(--text);font-weight:600}
+.ref:target,.ref.hit{background:var(--blue-dim);border-color:var(--blue)}
+
+.next-h{font-size:12.5px;color:var(--text3);letter-spacing:.08em;margin:30px 0 12px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next a{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;text-decoration:none;transition:.2s}
+.next a:hover{border-color:var(--red-border);transform:translateY(-1px)}
+.next .n-k{font-size:11px;letter-spacing:.12em;color:var(--text3);margin-bottom:4px}
+.next .n-t{font-size:14.5px;color:var(--text);font-weight:600;line-height:1.6}
+.next .n-g{font-size:12px;color:var(--red);margin-top:6px}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.related a{font-size:13px;color:var(--text2);text-decoration:none;border:1px solid var(--border);
+  border-radius:999px;padding:4px 12px;transition:.15s}
+.related a:hover{color:var(--red);border-color:var(--red-border)}
+
+footer{padding:46px 0 70px;color:var(--text3);font-size:13px;line-height:1.85}
+footer b{color:var(--text2)}
+footer .repo{display:inline-block;margin-top:10px;color:var(--text3);text-decoration:underline;
+  text-decoration-color:var(--border2);text-underline-offset:3px;transition:.15s}
+footer .repo:hover{color:var(--red)}
+
+header{position:relative}
+.theme-toggle{position:absolute;top:18px;right:max(18px,calc((100vw - 720px)/2 + 24px));z-index:80;
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--border2);background:var(--surface2);color:var(--text2);cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{color:var(--text);background:var(--surface3)}
+.theme-toggle:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .sun{display:none}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]) .theme-toggle .sun{display:block}
+  :root:not([data-theme]) .theme-toggle .moon{display:none}
+}
+:root[data-theme="light"] .theme-toggle .sun{display:block}
+:root[data-theme="light"] .theme-toggle .moon{display:none}
+
+img,svg{max-width:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+section[id],h2[id],h3[id],.ref[id]{scroll-margin-top:72px}
+::selection{background:var(--red-dim);color:var(--text)}
+
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  header{padding:78px 0 36px}
+  body{font-size:16px;line-height:1.8}
+  p,li{line-height:1.8}
+  section{padding:38px 0}
+  h1{font-size:clamp(26px,7.2vw,30px);line-height:1.3}
+  h2{font-size:21px} h3{font-size:17px}
+  .lead{font-size:16px;margin-bottom:24px}
+  nav .wrap{padding:0 14px;gap:0;scroll-snap-type:x proximity}
+  nav a{min-height:46px;display:flex;align-items:center;padding:0 12px;font-size:13px;scroll-snap-align:start}
+  .card,.pnl{padding:18px}
+  .grid2,.next{grid-template-columns:1fr}
+  .board{--bs:min(88vw,300px)}
+  .next a{min-height:44px;padding:12px 14px}
+  .related a{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px}
+  .evtog{min-height:44px;display:inline-flex;align-items:center;padding:8px 0 0}
+  .ref{padding:12px 14px;gap:10px;overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换亮色/暗色主题" title="切换亮色/暗色主题">
+    <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 12.5 4a7 7 0 0 0 7.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+  </button>
+  <div class="wrap">
+    <div class="topicbar">
+      <a href="index.html"><svg class="tico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5L12 3l9 7.5"/></svg>国际象棋指南</a>
+      <span class="sep">/</span>
+      <a href="basics.html">入门基础</a>
+      <span class="sep">/</span>
+      <a href="gambit.html">后翼弃兵</a>
+      <span class="sep">/</span>
+      <a href="principles.html">开局原则</a>
+    </div>
+    <div class="kicker">专题 02 / QUICK MATE · 快杀防御</div>
+    <h1>四步结束的棋，<em>通常第三步就有破绽</em></h1>
+    <p class="sub">学者将杀（Scholar's Mate）是初学者最常遇到的快杀：后和象一起压住 f7，四步内将死。这一页拆清它的路线、识别信号和两种正确防御，最后用两步的愚人杀局做对照——快杀能得手，往往是因为王前先露出了漏洞。</p>
+    <div class="pills">
+      <div class="pill">Scholar's Mate</div>
+      <div class="pill">f7 孤格</div>
+      <div class="pill">…g6 赶后</div>
+      <div class="pill">…Qe7 守格</div>
+      <div class="pill">愚人杀局对照</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#what">什么是学者将杀</a>
+    <a href="#line">招法路线</a>
+    <a href="#spot">识别信号</a>
+    <a href="#defend">两种防御</a>
+    <a href="#fool">愚人杀局对照</a>
+    <a href="#refs">依据来源</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-n">01 / 概念</div>
+    <h2>什么是学者将杀</h2>
+    <p class="lead">学者将杀是白方在第 4 步完成的将死，核心思路是：用象压住 f7 斜线，再让后冲到 f7 吃兵将军。f7 这一格开局时只有黑王一个防守者，是全盘最薄弱的点。</p>
+
+    <div class="grid2">
+      <div class="card b">
+        <div class="card-h"><span class="tagline tag-blue">攻方</span>后 + 象协同</div>
+        <p style="margin-bottom:0">象先占住通往 f7 的斜线，后再切入 f7；后有象保护，黑王不能反吃。</p>
+      </div>
+      <div class="card r">
+        <div class="card-h"><span class="tagline tag-red">守方漏洞</span>f7 只由王保护</div>
+        <p style="margin-bottom:0">开局 f7 没有别的子防守；一旦黑方只顾出子、没盯住 f7，后吃兵即成将死。</p>
+      </div>
+    </div>
+
+    <div class="note red">
+      <b>先分清两个名字：</b>「学者将杀」是四步的 Scholar's Mate；另有两步结束的「愚人杀局」Fool's Mate，放在本页最后对照。两者都是利用王前弱点，防御思路相通。
+    </div>
+  </div>
+</section>
+
+<section id="line">
+  <div class="wrap">
+    <div class="sec-n">02 / 路线</div>
+    <h2>四步是怎么走成的</h2>
+    <p class="lead">下面是教学中最常见的一条路线。黑方前两步正常出子，第三步走出 …Nf6 却漏掉了 f7，白方第 4 步后吃 f7 将死。</p>
+
+    <div class="moves" aria-label="学者将杀招法">
+      <span class="move"><span class="n">1.</span><span class="w">e4</span><span class="b">e5</span></span>
+      <span class="move"><span class="n">2.</span><span class="w">Bc4</span><span class="b">Nc6</span></span>
+      <span class="move"><span class="n">3.</span><span class="w">Qh5</span><span class="b">Nf6<em>?</em></span></span>
+      <span class="move"><span class="n">4.</span><span class="w">Qxf7<span class="chk">#</span></span></span>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" data-set="scholar" role="img" aria-label="学者将杀终局：白后在 f7 将死黑王 e8"></div>
+      <div class="board-cap">终局：白后 ♕ 在 f7（橙框）斜将军黑王 ♚ 在 e8；黑王无处可躲，f7 又有白象 c4 保护，不能反吃。</div>
+    </div>
+
+    <ul>
+      <li><b>第 2 步 Bc4</b>：白象走上 c4–f7 斜线，先把攻击架子搭好。</li>
+      <li><b>第 3 步 Qh5</b>：后同时瞄着 f7 和 e5 兵，给黑方制造选择压力。</li>
+      <li><b>…Nf6? </b>：马去 f6 看着很像出子，但没有补防 f7，f7 仍只有黑王守。</li>
+      <li><b>Qxf7#</b>：后吃 f7 兵将军；黑王左右和后退都被自己的子占住，将死。</li>
+    </ul>
+
+    <div class="ev" id="ev-m0" data-for="m0">
+      <b>为什么黑王不能吃后：</b>f7 上的后由 c4 白象沿 c4–d5–e6–f7 斜线保护。黑王若吃 f7，就会走入白象的攻击格，规则上不允许。这也是「后 + 象协同」比单后切入更难防御的原因。
+    </div>
+    <button class="evtog" data-t="m0" aria-expanded="false" aria-controls="ev-m0">展开思路</button>
+  </div>
+</section>
+
+<section id="spot">
+  <div class="wrap">
+    <div class="sec-n">03 / 识别</div>
+    <h2>在将死之前，先认出这个信号</h2>
+    <p class="lead">不用等到后站到 f7 才反应。第三步前后，棋盘上出现下面这个组合，就该立刻检查 f7 的攻守。</p>
+
+    <div class="card r">
+      <div class="card-h">危险信号清单</div>
+      <ul>
+        <li><b>白后出现在 h5（或 f3）</b>：这条线通往 f7，是快杀的前兆。</li>
+        <li><b>白象在 c4（或 b5）</b>：象沿斜线压向 f7，和后形成配合。</li>
+        <li><b>f7 仍只有黑王守</b>：没有兵、马或后替王分担这个格。</li>
+      </ul>
+    </div>
+
+    <p>每次对手把后或象往王前调动，先问一句：<b>现在 f7（黑方）或 f2（白方）是谁攻、谁守？</b>攻守不平衡时，先补防再继续出子。</p>
+
+    <div class="ev" id="ev-m1" data-for="m1">
+      <b>为什么 f7 开局最弱：</b>其余兵都有相邻兵保护，唯独 f7 斜前方没有己方兵掩护，初始防守者只有王。这也是几乎所有初学者快杀都围绕 f7 / f2 展开的原因。守住这个格，快杀套路就难奏效。
+    </div>
+    <button class="evtog" data-t="m1" aria-expanded="false" aria-controls="ev-m1">展开思路</button>
+  </div>
+</section>
+
+<section id="defend">
+  <div class="wrap">
+    <div class="sec-n">04 / 防御</div>
+    <h2>两种正确应对，一步拆开攻击</h2>
+    <p class="lead">面对 3.Qh5，黑方不必硬防 f7 一格，也可以先把后赶走。下面两条是主流防御；关键是别走 …Nf6 这种看起来出子、实则漏防的棋。</p>
+
+    <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0">
+      <div class="pnl y" style="border-radius:var(--r-lg);padding:20px 22px;border:1px solid var(--border);background:var(--teal-dim);border-color:var(--teal-border)">
+        <h4 style="margin:0 0 12px;font-size:15px;color:var(--teal)">方案一 · …g6 赶后</h4>
+        <ul style="margin:0;padding-left:0;list-style:none">
+          <li style="position:relative;padding-left:18px;margin-bottom:9px;color:var(--text2);font-size:14.5px;line-height:1.7"><span style="position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--teal)"></span>兵 g7–g6，斜向攻击 h5 上的白后。</li>
+          <li style="position:relative;padding-left:18px;margin-bottom:9px;color:var(--text2);font-size:14.5px;line-height:1.7"><span style="position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--teal)"></span>后被迫离开，f7 压力当场解除。</li>
+          <li style="position:relative;padding-left:18px;margin-bottom:9px;color:var(--text2);font-size:14.5px;line-height:1.7"><span style="position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--teal)"></span>若白后转去 f3 仍瞄 f7，再 …Nf6 守格并出子。</li>
+        </ul>
+      </div>
+      <div class="pnl n" style="border-radius:var(--r-lg);padding:20px 22px;border:1px solid var(--border);background:var(--red-dim);border-color:var(--red-border)">
+        <h4 style="margin:0 0 12px;font-size:15px;color:var(--red)">方案二 · …Qe7 守格</h4>
+        <ul style="margin:0;padding-left:0;list-style:none">
+          <li style="position:relative;padding-left:18px;margin-bottom:9px;color:var(--text2);font-size:14.5px;line-height:1.7"><span style="position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--red)"></span>黑后走到 e7，直接守住 f7。</li>
+          <li style="position:relative;padding-left:18px;margin-bottom:9px;color:var(--text2);font-size:14.5px;line-height:1.7"><span style="position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--red)"></span>后吃 f7 会被 e7 后吃掉。</li>
+          <li style="position:relative;padding-left:18px;margin-bottom:9px;color:var(--text2);font-size:14.5px;line-height:1.7"><span style="position:absolute;left:1px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--red)"></span>代价：后较早出动，且挡住 f8 象，出子稍慢。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" data-set="defend" role="img" aria-label="黑方走 …g6 后的局面：g6 兵攻击 h5 白后"></div>
+      <div class="board-cap">黑方 …g6 之后：g6 兵（橙框）斜指 h5 后（橙框），白后必须避让，对 f7 的直接威胁随之消失。</div>
+    </div>
+
+    <div class="note red">
+      <b>避免这一步：</b>在白后已到 h5、象已瞄 f7 时走 <code>…Nf6??</code>。马去 f6 没有守住 f7，白方 <code>Qxf7#</code> 立刻成立。先守 f7 或赶走后，再考虑出马。
+    </div>
+
+    <div class="ev" id="ev-m2" data-for="m2">
+      <b>为什么 …g6 通常更受欢迎：</b>这步棋用兵赶后，赢得先手，又不占用后、不堵象；之后再正常出马出象。…Qe7 虽然直接守格，但后过早站到 e7 会妨碍 f8 象出动，局面偏被动。两条都能挡住快杀，…g6 更贴合「先出轻子」的开局原则。
+    </div>
+    <button class="evtog" data-t="m2" aria-expanded="false" aria-controls="ev-m2">展开思路</button>
+  </div>
+</section>
+
+<section id="fool">
+  <div class="wrap">
+    <div class="sec-n">05 / 对照</div>
+    <h2>愚人杀局：两步结束的反面教材</h2>
+    <p class="lead">比学者将杀更快的是 Fool's Mate，白方两步就把自己王前的斜线打开，黑后两步将死。它提醒的是同一件事：王前的兵不要轻率推进。</p>
+
+    <div class="moves" aria-label="愚人杀局招法">
+      <span class="move"><span class="n">1.</span><span class="w">f3</span><span class="b">e5</span></span>
+      <span class="move"><span class="n">2.</span><span class="w">g4<em>?</em></span><span class="b">Qh4<span class="chk">#</span></span></span>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" data-set="fool" role="img" aria-label="愚人杀局终局：黑后 h4 将死白王 e1"></div>
+      <div class="board-cap">终局：黑后 ♛ 在 h4（橙框）沿 h4–g3–f2–e1 斜线将军白王 ♔ 在 e1；f2、g3 已空，王无路可逃。</div>
+    </div>
+
+    <ul>
+      <li><b>f3 与 g4</b>：白方把 f、g 两兵向前推，露开了通往 e1 王的斜线。</li>
+      <li><b>Qh4#</b>：黑后沿斜线直抵王前，白王既不能躲，也没有子可以垫。</li>
+    </ul>
+
+    <div class="note">
+      <b>防御要点（作为白方）：</b>开局阶段不要为了「透气」随意推进 f、g、h 兵；尤其别同时削弱 f2–g3–h4 这条斜线。王待在原位、尽快易位，比在王前乱走兵安全得多。
+    </div>
+
+    <div class="next-h">继续读</div>
+    <div class="next">
+      <a href="gambit.html">
+        <div class="n-k">03 / 后翼弃兵</div>
+        <div class="n-t">白方弃兵争中心，黑方三条路怎么选</div>
+        <div class="n-g">继续读 →</div>
+      </a>
+      <a href="principles.html">
+        <div class="n-k">04 / 开局原则</div>
+        <div class="n-t">记不住开局，五条原则不会错</div>
+        <div class="n-g">继续读 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="wrap">
+    <div class="sec-n">06 / 来源</div>
+    <h2>参考依据与来源</h2>
+    <p class="lead">本页招法路线与防御参考以下公开开局教学资料。点击思路段落末尾的蓝色编号可跳转到对应条目。</p>
+
+    <div class="reflist">
+      <div class="ref" id="r1"><span class="id">R1</span><div><b>Chess.com — Scholar's Mate &amp; Fool's Mate</b> — 开局陷阱教学：四步杀路线、f7 弱点，以及两步愚人杀局的形成。</div></div>
+      <div class="ref" id="r2"><span class="id">R2</span><div><b>Wikipedia — Scholar's mate / Fool's mate</b> — 两种最短将杀的标准招法、历史名称与常见防御变例。</div></div>
+      <div class="ref" id="r3"><span class="id">R3</span><div><b>Staunton Chess / 入门防御教学</b> — 面对 Qh5 + Bc4 的主流防御：…g6 赶后、…Qe7 守 f7，以及过早 …Nf6 的风险。</div></div>
+      <div class="ref" id="r4"><span class="id">R4</span><div><b>FIDE Laws of Chess</b> — 将死判定：被将军且无法躲避、垫将或吃掉攻击子；王不得走入被攻击格。</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本页招法与防御依据公开开局教学资料整理，截至 2026 年 12 月；局面图由页面内联渲染，记谱采用代数记谱法。</p>
+    <p style="margin-top:12px">本站用于入门科普与自学参考，<b>不替代教练复盘</b>。实战中的复杂变例请结合对局记录与棋谱继续研究。</p>
+    <div class="related">
+      <a href="index.html">指南首页</a>
+      <a href="basics.html">入门基础</a>
+      <a href="gambit.html">后翼弃兵</a>
+      <a href="principles.html">开局原则</a>
+    </div>
+    <a class="repo" href="https://github.com/isnotry/chess-guide" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 · Open source on GitHub</a>
+  </div>
+</footer>
+
+<script>
+var BOARDS={
+  scholar:{
+    board:[
+      "r.bqkb.r",
+      "pppppQpp",
+      "..n..n..",
+      "....p...",
+      "..B.P...",
+      "........",
+      "PPPP.PPP",
+      "RNB.K.NR"
+    ],
+    marks:["f7","e8"]
+  },
+  defend:{
+    board:[
+      "r.bqkbnr",
+      "pppppp.p",
+      "..n...p.",
+      "....p..Q",
+      "..B.P...",
+      "........",
+      "PPPP.PPP",
+      "RNB.K.NR"
+    ],
+    marks:["g6","h5"]
+  },
+  fool:{
+    board:[
+      "rnb.kbnr",
+      "ppp.pppp",
+      "........",
+      "....p...",
+      "......Pq",
+      ".....P..",
+      "PPPP..PP",
+      "RNBQKBNR"
+    ],
+    marks:["h4","e1"]
+  }
+};
+var GLYPH={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+var FILES=["a","b","c","d","e","f","g","h"];
+[].slice.call(document.querySelectorAll('.board')).forEach(function(el){
+  var set=BOARDS[el.dataset.set]; if(!set)return;
+  var marks={}; (set.marks||[]).forEach(function(m){marks[m]=1;});
+  var board=set.board;
+  for(var r=0;r<8;r++){
+    for(var c=0;c<8;c++){
+      var code=board[r][c];
+      var sq=document.createElement('div');
+      sq.className="sq "+(((r+c)%2===0)?"light":"dark");
+      var coord=FILES[c]+(8-r);
+      if(marks[coord])sq.className+=" mark";
+      if(c===0){var rr=document.createElement('span');rr.className="coord r";rr.textContent=8-r;sq.appendChild(rr);}
+      if(r===7){var ff=document.createElement('span');ff.className="coord f";ff.textContent=FILES[c];sq.appendChild(ff);}
+      if(code!=='.'){
+        var p=document.createElement('span');
+        p.className="piece "+(code===code.toUpperCase()?"w":"b");
+        p.textContent=GLYPH[code];
+        sq.appendChild(p);
+      }
+      el.appendChild(sq);
+    }
+  }
+});
+</script>
+<script>
+var MAP={m0:'r4',m1:'r1',m2:'r3'};
+[].slice.call(document.querySelectorAll('.evtog')).forEach(function(b){
+  b.addEventListener('click',function(){
+    var box=document.querySelector('.ev[data-for="'+b.dataset.t+'"]');
+    if(!box)return;
+    var on=box.classList.toggle('on');
+    b.textContent=on?'收起思路':'展开思路';
+    b.setAttribute('aria-expanded',on?'true':'false');
+  });
+});
+[].slice.call(document.querySelectorAll('.ev')).forEach(function(box){
+  var id=MAP[box.dataset.for]; if(!id)return;
+  var tag=document.createElement('span');
+  tag.className='evref';tag.textContent=id.toUpperCase()+' ↗';
+  tag.addEventListener('click',function(){
+    var t=document.getElementById(id); if(!t)return;
+    t.scrollIntoView({behavior:'smooth',block:'center'});
+    t.classList.add('hit');
+    setTimeout(function(){t.classList.remove('hit')},1800);
+  });
+  box.appendChild(tag);
+});
+var secs=[].slice.call(document.querySelectorAll('section'));
+var links=[].slice.call(document.querySelectorAll('nav a'));
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+130,cur=0;
+  secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+});
+</script>
+<script>
+(function(){
+  var root=document.documentElement, KEY='chess-guide-theme';
+  var mq=window.matchMedia('(prefers-color-scheme: light)');
+  function systemMode(){return mq.matches?'light':'dark';}
+  function currentMode(){return root.getAttribute('data-theme')||systemMode();}
+  function syncButton(){
+    var btn=document.getElementById('themeToggle');
+    if(!btn)return;
+    var next=currentMode()==='dark'?'亮色':'暗色';
+    btn.setAttribute('aria-label','切换到'+next+'模式');
+    btn.title='切换到'+next+'模式';
+  }
+  function setMode(mode,save){
+    root.setAttribute('data-theme',mode);
+    if(save){try{localStorage.setItem(KEY,mode);}catch(e){}}
+    syncButton();
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    syncButton();
+    var btn=document.getElementById('themeToggle');
+    if(btn){btn.addEventListener('click',function(){setMode(currentMode()==='dark'?'light':'dark',true);});}
+    var onChange=function(){if(!root.getAttribute('data-theme'))syncButton();};
+    if(mq.addEventListener){mq.addEventListener('change',onChange);}else if(mq.addListener){mq.addListener(onChange);}
+  });
+})();
+</script>
+</body>
+</html>
